@@ -1,0 +1,29 @@
+[project]
+name = "domino-vision"
+version = "0.1.0"
+description = "Reads a domino game with the camera and speaks the two open ends, for blind and low-vision players"
+license = "AGPL-3.0-or-later"
+requires-python = ">=3.12"
+dependencies = [
+    "huggingface-hub>=2.6.0",
+    "numpy>=2.5.5",
+    "onnx>=1.23.2",
+    "onnxruntime>=1.32.0",
+    "onnxslim>=0.1.99",
+    "opencv-python>=5.1.0.95",
+    "pytest>=9.2.0",
+    "torch>=2.15.0",
+    "torchvision>=0.29.2",
+    "ultralytics>=8.4.227",
+]
+
+[project.scripts]
+domino-vision = "domino_vision:main"
+
+[build-system]
+requires = ["uv_build>=0.13.1,<0.14.0"]
+build-backend = "uv_build"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

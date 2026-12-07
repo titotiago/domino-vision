@@ -1,0 +1,22 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# Generated data, downloads, recordings and training output (large; rebuild with the scripts)
+data/
+runs/
+*.pt
+.cert/
+.DS_Store
+
+# Phone app: installed packages and a private test recording
+node_modules/
+mobile/test/*.mp4
+.pytest_cache/

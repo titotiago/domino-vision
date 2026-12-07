@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="theme-color" content="#000000">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<title>Pontas do dominó</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #000; color: #fff; overflow: hidden;
+    font-family: -apple-system, system-ui, sans-serif; -webkit-user-select: none; user-select: none;
+    -webkit-touch-callout: none; touch-action: manipulation; }
+  #view, #boxes { position: fixed; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+  #view { opacity: 0.55; }
+  /* one button covers the whole screen, so it can be hit without seeing it */
+  #tap { position: fixed; inset: 0; width: 100%; height: 100%; margin: 0; border: 0; padding: 0;
+    background: transparent; color: inherit; font: inherit; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; text-align: center; }
+  #ends { font-size: min(34vw, 46vh); font-weight: 800; line-height: 1; color: #ffe600;
+    text-shadow: 0 0 0.08em #000, 0 0 0.2em #000; letter-spacing: 0.02em; }
+  #words { font-size: min(8.5vw, 9vh); font-weight: 700; color: #ffe600; text-shadow: 0 0 0.2em #000, 0 0 0.4em #000;
+    margin-top: 0.2em; padding: 0 4vw; }
+  #status { position: fixed; left: 0; right: 0; bottom: max(14px, env(safe-area-inset-bottom)); text-align: center;
+    font-size: min(5vw, 4.5vh); font-weight: 600; color: #fff; text-shadow: 0 0 0.3em #000, 0 0 0.6em #000;
+    padding: 0 4vw; pointer-events: none; }
+  #debug { position: fixed; top: max(6px, env(safe-area-inset-top)); left: 8px; font: 12px ui-monospace, monospace;
+    color: #9f9; text-shadow: 0 0 3px #000; pointer-events: none; white-space: pre; }
+</style>
+</head>
+<body>
+<video id="view" playsinline muted aria-hidden="true"></video>
+<canvas id="boxes" aria-hidden="true"></canvas>
+<button id="tap" type="button" aria-label="Tocar para começar">
+  <div id="ends" aria-hidden="true"></div>
+  <div id="words" aria-hidden="true">Tocar para começar</div>
+</button>
+<div id="status" role="status" aria-live="off"></div>
+<div id="debug" aria-hidden="true"></div>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
